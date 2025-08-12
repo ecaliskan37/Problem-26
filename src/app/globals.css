@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+[data-theme='dark'] {
+  background-color: black;
+}
+
+[data-theme='light'] {
+  background-color: white;
+}
+
+:root {
+  background-color: white;
+}
+
+@theme {
+  --animate-fade-in: fade-in 1s ease-in-out forwards;
+  --animate-fade-out: fade-out 1s ease-in-out forwards;
+
+  @keyframes fade-in {
+    0% {
+      background-color: transparent;
+    }
+    100% {
+      background-color: var(--color-red-300);
+    }
+  }
+
+  @keyframes fade-out {
+    0% {
+      background-color: var(--color-red-300);
+    }
+    100% {
+      background-color: transparent;
+    }
+  }
+}
